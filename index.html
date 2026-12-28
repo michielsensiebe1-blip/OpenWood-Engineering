@@ -1,0 +1,101 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWood Engineering</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f1;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  color: #20352b;
+}
+section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px;
+}
+button {
+  background: #245c40;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.result {
+  font-size: 24px;
+  font-weight: bold;
+  color: #245c40;
+}
+</style>
+</head>
+<body>
+
+<h1>OpenWood Engineering</h1>
+<p>Open-source timber engineering tools.</p>
+
+<section>
+<h2>Moisture Content Calculator</h2>
+
+<label for="wet">Wet mass (g)</label>
+<input id="wet" type="number" min="0">
+
+<label for="dry">Oven-dry mass (g)</label>
+<input id="dry" type="number" min="0">
+
+<button onclick="moisture()">Calculate</button>
+<p class="result" id="mc"></p>
+</section>
+
+<section>
+<h2>Wood Density Calculator</h2>
+
+<label for="mass">Mass (g)</label>
+<input id="mass" type="number" min="0">
+
+<label for="volume">Volume (cm³)</label>
+<input id="volume" type="number" min="0">
+
+<button onclick="density()">Calculate</button>
+<p class="result" id="rho"></p>
+</section>
+
+<script>
+function moisture() {
+  const w = document.getElementById("wet").valueAsNumber;
+  const d = document.getElementById("dry").valueAsNumber;
+
+  document.getElementById("mc").textContent =
+    d > 0 && w >= d
+    ? ((w-d)/d*100).toFixed(2) + " %"
+    : "Please enter valid values.";
+}
+
+function density() {
+  const m = document.getElementById("mass").valueAsNumber;
+  const v = document.getElementById("volume").valueAsNumber;
+
+  document.getElementById("rho").textContent =
+    m > 0 && v > 0
+    ? (m/v*1000).toFixed(2) + " kg/m³"
+    : "Please enter valid values.";
+}
+</script>
+
+<footer>
+<p>OpenWood Engineering | Educational tools</p>
+</footer>
+
+</body>
+</html>
